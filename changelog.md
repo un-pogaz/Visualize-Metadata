@@ -1,5 +1,10 @@
 # Changelog - Visualize Metadata
 
+## [1.2.1] - 2026/12/02
+
+### Fixed
+- Fix edge case for adjacent color
+
 ## [1.2.0] - 2026/11/30
 
 ### Added
