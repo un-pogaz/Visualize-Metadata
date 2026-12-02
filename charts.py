@@ -444,9 +444,12 @@ class ChartViewWidget(QAbstractScrollArea):
         idx = adjacent_color()
         icount = count()
         while idx is not None:
-            c = lst[idx][0]
-            lst[idx][0] = lst[idx+1][0]
-            lst[idx+1][0] = c
+            if idx+1 < len(lst):
+                c = lst[idx][0]
+                lst[idx][0] = lst[idx+1][0]
+                lst[idx+1][0] = c
+            else:
+                lst[idx][0] = next(icolors)
             idx = adjacent_color()
             if next(icount) > 1000:
                 break
@@ -456,8 +459,11 @@ class ChartViewWidget(QAbstractScrollArea):
         icount = count()
         while idx is not None:
             lst[idx][0] = next(icolors)
-            if next(icount) > 10_000:
+            if next(icount) > 1000:
                 break
+        
+        if lst[0][0] == lst[-1][0]:
+            lst[-1][0] = next(icolors)
         
         for c,n,v in lst:
             self.values.append(ColorData(
